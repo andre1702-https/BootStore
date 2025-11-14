@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="inicio.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boot Store</title>
+    <link rel="icon" href="imagens/Logo-fbranco.png">
+
+
+<!-----------------------------Javascript-------------------------------------->
+    <script>
+      //Animação da logo//
+      window.addEventListener('load', () => {
+      document.querySelector('.logo').classList.add('aparecer');
+      });
+
+      // Pegando os elementos do relógio
+     document.addEventListener('DOMContentLoaded', function() {
+     const horas = document.getElementById('horas');
+     const minutos = document.getElementById('minutos');    //Pega os elementos
+     const segundos = document.getElementById('segundos');
+
+      // Define o tempo inicial (em segundos)
+     let tempoRestante = (4 * 3600) + (3 * 60) + 55;
+
+      // Atualiza o relógio a cada segundo
+     const contagem = setInterval(() => {
+     let hr = Math.floor(tempoRestante / 3600);
+     let min = Math.floor((tempoRestante % 3600) / 60);
+     let s = tempoRestante % 60;
+
+     horas.textContent = hr.toString().padStart(2, '0');
+     minutos.textContent = min.toString().padStart(2, '0');
+     segundos.textContent = s.toString().padStart(2, '0');
+
+     if (tempoRestante <= 0) {
+        clearInterval(contagem);
+        document.querySelector('.promocao').textContent = 'A promoção acabou 😢';
+  }  else {
+    tempoRestante--;
+  }
+}, 1000);
+
+     /*===Botão===*/
+    document.querySelector('.chamar_promo').addEventListener('click', () => {
+    window.location.href = 'p3.html';
+  });
+     /* === CARROSSEL === */
+
+    const slides = document.querySelectorAll('.carrossel');
+    const btnVoltar = document.getElementById('voltar');
+    const btnAvancar = document.getElementById('avancar');
+
+    let slideAtual = 0;
+
+     // Função para esconder todos os slides
+    function esconderSlides() {
+    slides.forEach(item => item.classList.remove('on'));
+ }
+
+    // Função para mostrar o slide atual
+   function mostrarSlide() {
+   slides[slideAtual].classList.add('on');
+ }
+
+   // Avançar imagem
+   btnAvancar.addEventListener('click', () => {
+    esconderSlides();
+   slideAtual = (slideAtual + 1) % slides.length; // Volta ao início
+    mostrarSlide();
+});
+
+   // Voltar imagem
+   btnVoltar.addEventListener('click', () => {
+    esconderSlides();
+   slideAtual = (slideAtual - 1 + slides.length) % slides.length; // Volta ao fim
+    mostrarSlide();
+});
+
+     // Troca automática a cada 5 segundos
+   setInterval(() => {
+    esconderSlides();
+   slideAtual = (slideAtual + 1) % slides.length;
+    mostrarSlide();
+}, 10000);
+});  //feito com auxilio de IA
+
+   //Animação do Botão//
+   let t = 0;
+function animateNeutralColor() {
+  const buttons = document.querySelectorAll(".chamar_promo");
+  t += 0.02;
+
+  // Ajusta o contraste
+  const light1 = 10 + Math.sin(t) * 20;  // vai de 10% a 30%
+  const light2 = 30 + Math.cos(t) * 20;  // vai de 10% a 50%
+
+  buttons.forEach(btn => {
+    btn.style.background = `linear-gradient(135deg, hsl(0, 0%, ${light1}%), hsl(0, 0%, ${light2}%))`;
+    btn.style.boxShadow = `0 0 20px rgba(255, 255, 255, ${0.15 + Math.sin(t) * 0.05})`;
+  });
+
+  requestAnimationFrame(animateNeutralColor);
+}
+animateNeutralColor();
+    </script>
+
+<!--------------------------------------Fim Javascript------------------------------->
+
+</head>
+<body>
+  <div class="faixa-topo">
+        <img src="imagens/Logo-fbranco.png " alt="Logo-fbranco" class="logo">
+        <a href="inicio.html">Inicio</a>
+        <a href="p2.html">Acessorios</a>
+        <a href="p3.html">Promoções</a>
+        <a href="p4.html">Todos</a>
+  </div>
+
+<main class="conteudo">
+      <div class="mensagem">
+          <h1 class="titulo1">Bem Vindos a Boot Store</h1>
+          <h2 class="subtitulo1">Aqui você molda seu estilo como você quer</h2>
+      </div>
+      
+      
+     <div class="container-carrossel">
+  <button id="voltar">
+    <img src="imagens/seta-esquerda.png" alt="seta">
+  </button>
+
+  <div class="carrossel-img">
+  <video class="carrossel on" autoplay muted loop playsinline>
+    <source src="testes videos/video1.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+
+  <video class="carrossel" autoplay muted loop playsinline>
+    <source src="testes videos/video2.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+
+  <video class="carrossel" autoplay muted loop playsinline>
+    <source src="testes videos/video3.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+</div>
+
+  <button id="avancar">
+    <img src="imagens/seta-direita.png" alt="seta">
+  </button>
+</div>
+
+
+      </div>
+ 
+      <div class="promocao">
+            <h1>A Promoção de Aniverssario </h1>
+            <h2>Ira acabar em</h2>
+      </div>     
+     
+      <div class="relogio">
+          <div>
+              <span id="horas">00</span>
+              <span class="tempo">Horas</span>
+          </div>
+          <div>
+              <span id="minutos">00</span>
+              <span class="tempo">Minutos</span>
+          </div>
+          <div>
+              <span id="segundos">00</span>
+              <span class="tempo">Segundos</span>
+          </div>
+      </div>
+      <button type="submit" class="chamar_promo">Ver Produtos</button>
+
+
+      <div class="mensagem2">
+          <h1 class="titulo2">Hype Total</h1>
+          <h2 class="subtitulo2">Direto do Street para você</h2>
+      </div>
+
+      <!-- ============================= -->
+<!-- SEÇÃO: PRODUTOS MAIS VENDIDOS -->
+<!-- ============================= -->
+
+<div class="produtos">
+  <!-- Produto 1 -->
+  <div class="card-produto">
+    <img src="imagens/produto1.jpg" alt="tenis">
+    <span class="desconto">-40%</span>
+    <h3>Air Force 1</h3>
+    <p>Air Force 1 Branco</p>
+    <span class="preco-antigo">R$459,99</span>
+    <span class="preco">R$276,99</span>
+  </div>
+
+  <!-- Produto 2 -->
+  <div class="card-produto">
+    <img src="imagens/produto2.jpg" alt="Meia Heron Preston">
+    <h3>Meia Cano Alto Heron Preston</h3>
+    <p>Pacote com 3 pares</p>
+    <span class="preco">R$54,99</span>
+  </div>
+
+  <!-- Produto 3 -->
+  <div class="card-produto">
+    <img src="imagens/produto3.jpg" alt="Tech Fleece">
+    <h3>Tech Fleece</h3>
+    <p>Moletom Nike Preto</p>
+    <span class="preco">R$429,99</span>
+  </div>
+
+  <!-- Produto 4 -->
+  <div class="card-produto">
+    <img src="imagens/produto4.jpg" alt="tenis">
+    <span class="desconto">-20%</span>
+    <h3>Air Jordan 1</h3>
+    <p>Modelo Chicago</p>
+    <span class="preco-antigo">R$259,99</span>
+    <span class="preco">R$207,99</span>
+  </div>
+
+  <!-- Produto 5 -->
+  <div class="card-produto">
+    <img src="imagens/produto5.jpg" alt="Boné Nike">
+    <h3>Boné Nike Sportswear</h3>
+    <p>Preto com logo branco</p>
+    <span class="preco">R$149,99</span>
+  </div>
+
+  <!-- Produto 6 -->
+  <div class="card-produto">
+    <img src="imagens/produto6.jpg" alt="Camiseta Essentials">
+    <h3>Camiseta Essentials</h3>
+    <p>Modelo urbano minimalista</p>
+    <span class="preco">R$129,99</span>
+  </div>
+
+  <!-- Produto 7 -->
+  <div class="card-produto">
+    <img src="imagens/produto7.jpg" alt="Tech Fleece Nocta">
+    <h3>Tech Fleece Nocta Azul claro</h3>
+    <p>Modelo urbano minimalista</p>
+    <span class="preco">R$499,99</span>
+  </div>
+
+  <!-- Produto 8 -->
+  <div class="card-produto">
+    <img src="imagens/produto8.jpg" alt="tenis">
+    <h3>Dunk Low SB</h3>
+    <p>Los TIGHTBOOTH x Nike SB Dunk Low</p>
+    <span class="preco">R$449,99</span>
+  </div>
+</div>
+</main>
+
+   <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <img src="imagens/logofpreto.png" alt="Boot Store Logo">
+          <p>Teu corre, teu estilo.</p>
+        </div>
+  
+        <div class="footer-links">
+          <a href="tel:+5516991787188">Contato</a>
+        </div>
+  
+        <div class="footer-redes">
+          <a href="https://instagram.com/eternos_1ds" target="_blank"><img src="imagens/insta.jpg" alt="Instagram"></a>
+        </div>
+      </div>
+  
+      <p class="footer-copy">© 2025 Boot Store — Feito por: André Oliveira e Hayslan Pires</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="p3.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boot Store</title>
+    <link rel="icon" href="images/Logo-fbranco.png">
+
+    <!--------------------Inicio Javascript--------------------------------->
+    <script>
+        //Animação da logo//
+      window.addEventListener('load', () => {
+      document.querySelector('.logo').classList.add('aparecer');
+      });
+
+       //Relógio//
+      document.addEventListener('DOMContentLoaded', function() {
+        const horas = document.getElementById('horas');
+        const minutos = document.getElementById('minutos');
+        const segundos = document.getElementById('segundos');
+        let tempoRestante = (4 * 3600) + (3 * 60) + 55;
+
+        const contagem = setInterval(() => {
+            let hr = Math.floor(tempoRestante / 3600);
+            let min = Math.floor((tempoRestante % 3600) / 60);
+            let s = tempoRestante % 60;
+
+            horas.textContent = hr.toString().padStart(2, '0');
+            minutos.textContent = min.toString().padStart(2, '0');
+            segundos.textContent = s.toString().padStart(2, '0');
+
+            if (tempoRestante <= 0) {
+                clearInterval(contagem);
+                document.querySelector('.promocao').textContent = 'A promoção acabou 😢';
+            } else {
+                tempoRestante--;
+            }
+        }, 1000);
+      });
+    </script>
+    <!--------------------------Fim Javscript----------------------->
+</head>
+
+<body>
+    <div class="faixa-topo">
+        <img src="images/Logo-fbranco.png" alt="Logo-fbranco" class="logo">
+        <a href="inicio.html">Inicio</a>
+        <a href="p2.html">Acessorios</a>
+        <a href="p3.html">Promoções</a>
+        <a href="p4.html">Todos</a>
+    </div>
+
+    <main class="conteudo">
+        <div class="mensagem">
+            <h1 class="titulo1">Promoções</h1>
+        </div>
+
+        <div class="promocao">
+            <h1>A Promoção de Aniversário</h1>
+            <h2>Irá acabar em</h2>
+        </div>
+
+        <!-- Relógio -->
+        <div class="relogio">
+            <div>
+                <span id="horas">00</span>
+                <span class="tempo">Horas</span>
+            </div>
+            <div>
+                <span id="minutos">00</span>
+                <span class="tempo">Minutos</span>
+            </div>
+            <div>
+                <span id="segundos">00</span>
+                <span class="tempo">Segundos</span>
+            </div>
+        </div>
+
+        <div class="produtos">
+
+            <!-- Produto 1 -->
+            <div class="card-produto">
+                <img src="images/bone1.jpg" alt="Boné Nike Sportswear">
+                <span class="desconto">-30%</span>
+                <h3>Boné Nike Sportswear</h3>
+                <p>Preto com logo branco</p>
+                <span class="preco-antigo">R$149,99</span>
+                <span class="preco">R$104,99</span>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="card-produto">
+                <img src="images/produto2p3.png" alt="camisa">
+                <span class="desconto">-25%</span>
+                <h3>Camisa Nike Oversized</h3>
+                <p>Camisa preta Oversized Niike</p>
+                <span class="preco-antigo">R$159,99</span>
+                <span class="preco">R$119,99</span>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="card-produto">
+                <img src="images/produto3p3.webp" alt="camisa">
+                <span class="desconto">-20%</span>
+                <h3>Camisa Oversized Azul </h3>
+                <p>Camisa Oversized azul lisa</p>
+                <span class="preco-antigo">R$129,99</span>
+                <span class="preco">R$103,99</span>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="card-produto">
+                <img src="imagens/produto1.jpg" alt="tenis">
+                <span class="desconto">-40%</span>
+                <h3>Air Force 1</h3>
+                <p>Air Force 1 Branco</p>
+                <span class="preco-antigo">R$459,99</span>
+                <span class="preco">R$276,99</span>
+            </div>
+
+            <!-- Produto 5 -->
+            <div class="card-produto">
+                <img src="images/meia2.jpg" alt="meia">
+                <span class="desconto">-30%</span>
+                <h3>Meia Cano Alto Heron Preston</h3>
+                <p>Pacote com 3 pares</p>
+                <span class="preco-antigo">R$54,99</span>
+                <span class="preco">R$38,05</span>
+            </div>
+
+            <!-- Produto 6 -->
+            <div class="card-produto">
+                <img src="images/bone2.webp" alt="Boné">
+                <span class="desconto">-35%</span>
+                <h3>Boné New York Yankees MLB</h3>
+                <p>Boné New York Yankees MLB Preto</p>
+                <span class="preco-antigo">R$54,99</span>
+                <span class="preco">R$35,74</span>
+            </div>
+
+            <!-- Produto 7 -->
+            <div class="card-produto">
+                <img src="images/relogio2.webp" alt="Relogio">
+                <span class="desconto">-25%</span>
+                <h3>Relogio Casio</h3>
+                <p>Relogio Casio Prata e Azul elegante</p>
+                <span class="preco-antigo">R$259,99</span>
+                <span class="preco">R$194,99</span>
+            </div>
+
+            <!-- Produto 8 -->
+            <div class="card-produto">
+                <img src="imagens/produto4.jpg" alt="tenis">
+                <span class="desconto">-20%</span>
+                <h3>Air Jordan 1</h3>
+                <p>Modelo Chicago</p>
+                <span class="preco-antigo">R$259,99</span>
+                <span class="preco">R$207,99</span>
+            </div>
+
+        </div>
+    </main>
+
+      <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <img src="imagens/logofpreto.png" alt="Boot Store Logo">
+          <p>Teu corre, teu estilo.</p>
+        </div>
+  
+        <div class="footer-links">
+          <a href="tel:+5516991787188">Contato</a>
+        </div>
+  
+        <div class="footer-redes">
+          <a href="https://instagram.com/eternos_1ds" target="_blank"><img src="imagens/insta.jpg" alt="Instagram"></a>
+        </div>
+      </div>
+  
+      <p class="footer-copy">© 2025 Boot Store — Feito por: André Oliveira e Hayslan Pires</p>
+    </footer>
+</body>
+</html>

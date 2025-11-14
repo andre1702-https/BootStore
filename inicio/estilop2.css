@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: "Roboto", sans-serif;
+}
+
+body {
+  background-color: #fff9f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* Faz o conteúdo ocupar o espaço restante e empurra o footer para o fim */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+a {
+    color: #000;
+    font-weight: bold;
+    font-family: 'Arial', sans-serif;
+    font-size: 20px;
+    display: inline-block;
+    margin-left: 50px;
+    margin-top: 30px;
+}
+
+.faixa-topo {
+    background-color: #fff9f9;
+    color: #000;
+    text-align: center;
+    padding: 20px 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow';
+    font-size: 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* sombra sutil */
+}
+
+.faixa-topo a {
+    color: #000;
+    font-weight: bold;
+    font-size: 20px;
+    display: inline-block;
+    margin-left: 50px;
+    text-decoration: none;
+}
+
+
+.faixa-topo img{ 
+    width: 150px;
+    position: absolute;
+    top: 10px;
+    left: 50px;
+}
+
+/* ====== LOGO ANIMADO ====== */
+.logo {
+  width: 150px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all 1s ease;
+}
+
+.logo.aparecer {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 5vh; /* espaço total entre frase e relógio */
+  margin-top: 150px; /* para não ficar atrás da faixa-topo */
+}
+
+.mensagem {
+  text-align: center;
+}
+
+.titulo1 {
+  font-size: 36px;
+  margin-top: 5vh;
+  margin-bottom: 5vh;
+  text-decoration: underline;
+  text-underline-offset: 2vh; /* Ajusta a distância da linha abaixo do texto */
+  text-decoration-color: #000; /* Define a cor da linha */
+  text-decoration-style: unset; /* Define o estilo da linha (wavy, dotted, dashed, etc.) */
+  
+}
+
+.produtos {
+    width: 90%; /* margem lateral responsiva */
+    max-width: 1200px; /* limite máximo do container */
+    display: grid; /* usa grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* colunas automáticas */
+    gap: 40px; /* espaço entre os cards */
+    margin: 80px auto; /* centraliza a seção */
+    justify-items: center; /* alinha os cards ao centro */
+    margin-top: 4vh;
+  }
+  
+
+
+  .meias h1 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .relogios h1 {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  /* ===================================== */
+  /* CARD INDIVIDUAL DO PRODUTO            */
+  /* ===================================== */
+  .card-produto {
+    display: flex;
+    flex-direction: column; /* organiza o conteúdo em coluna */
+    align-items: center;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  /* Efeito ao passar o mouse no card */
+  .card-produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  
+  /* IMAGEM DO PRODUTO                     */
+  .card-produto img {
+    width: 100%; /* ocupa toda a largura do card */
+    height: 260px; /* altura fixa para manter padrão */
+    object-fit: cover; /* ajusta a imagem sem distorcer */
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  
+  /* TÍTULO, DESCRIÇÃO E PREÇO             Feito por IA*/
+  .card-produto h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  
+  .card-produto p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  
+  .card-produto .preco {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111;
+  }
+
+    /* Badge de desconto */
+.desconto {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #3a3b3e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* Adaptação do card para comportar o selo */
+.card-produto {
+  position: relative;
+}
+
+/* Preço antigo riscado */
+.preco-antigo {
+  color: #888;
+  font-size: 14px;
+  text-decoration: line-through;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Preço novo com destaque */
+.preco {
+  color: #111;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+  .footer {
+    background: #000;
+    color: #fff;
+    padding: 40px 0;
+    text-align: center;
+    margin-top: 50px;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+  }
+  
+  .footer-logo img {
+    width: 120px;
+    margin-bottom: 10px;
+  }
+  
+  .footer-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+  }
+  
+  .footer-links a:hover {
+    color: #505153;
+  }
+  
+  .footer-redes img {
+    width: 25px;
+    margin: 0 5px;
+    transition: transform 0.3s;
+  }
+  
+  .footer-redes img:hover {
+    transform: scale(1.1);
+  }
+  
+  .footer-copy {
+    color: #aaa;
+    font-size: 13px;
+  }
+  
